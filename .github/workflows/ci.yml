@@ -8,7 +8,7 @@ on:
 
 jobs:
   verify-release-and-docs:
-    name: Verify README, Screenshot & Release Downloads
+    name: Verify README, Docs & v4.0.0 Release Downloads
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@v4
@@ -16,15 +16,19 @@ jobs:
         run: |
           test -f README.md
           test -f docs/screenshots/quantamx-home.png
-          ! grep -q "quantamx-gameplay-hud.png" README.md
-          grep -q "QuantamX-Tester-Windows-v2.2.2.zip" README.md
-          grep -q "QuantamX-CachyOS-Linux-v2.2.2.tar.gz" README.md
-          echo "Public README & screenshot verified."
-      - name: Verify live GitHub Releases API & downloads
+          test -f docs/PRIVACY.md
+          test -f docs/COMPATIBILITY_AND_INSTALL.md
+          test -f docs/CHANGELOG.md
+          test -f docs/THIRD_PARTY_NOTICES.md
+          grep -q "QuantamX-Setup.exe" README.md
+          grep -q "QuantamX-Portable-Windows-v4.0.0.zip" README.md
+          echo "Public README & documentation verified."
+      - name: Verify live GitHub Releases API & v4.0.0 downloads
         run: |
           rel_json=$(curl -fsSL -H "User-Agent: QuantamX-CI" https://api.github.com/repos/hemanth-reddy18/quantaMX-launcher/releases/latest)
-          printf '%s' "$rel_json" | jq -e '.tag_name == "v2.2.2" and (.assets | length) >= 6' >/dev/null
-          curl -fsSL -r 0-0 -o /dev/null https://github.com/hemanth-reddy18/quantaMX-launcher/releases/download/v2.2.2/QuantamX-Tester-Windows-v2.2.2.zip
-          curl -fsSL -r 0-0 -o /dev/null https://github.com/hemanth-reddy18/quantaMX-launcher/releases/download/v2.2.2/QuantamX-CachyOS-Linux-v2.2.2.tar.gz
-          curl -fsSL -r 0-0 -o /dev/null https://github.com/hemanth-reddy18/quantaMX-launcher/releases/latest/download/quantamx.exe
-          echo "All live Windows & CachyOS Linux download links verified."
+          printf '%s' "$rel_json" | jq -e '.tag_name == "v4.0.0" and (.assets | length) >= 5' >/dev/null
+          curl -fsSL -r 0-0 -o /dev/null https://github.com/hemanth-reddy18/quantaMX-launcher/releases/download/v4.0.0/QuantamX-Setup.exe
+          curl -fsSL -r 0-0 -o /dev/null https://github.com/hemanth-reddy18/quantaMX-launcher/releases/download/v4.0.0/QuantamX-Portable-Windows-v4.0.0.zip
+          curl -fsSL -r 0-0 -o /dev/null https://github.com/hemanth-reddy18/quantaMX-launcher/releases/download/v4.0.0/quantamx.exe
+          curl -fsSL -r 0-0 -o /dev/null https://github.com/hemanth-reddy18/quantaMX-launcher/releases/download/v4.0.0/SHA256SUMS.txt
+          echo "All live v4.0.0 download links verified."
